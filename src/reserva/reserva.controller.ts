@@ -43,6 +43,11 @@ export class ReservaController {
     return this.reservaService.findOne(+id);
   }
 
+  @Patch(':id/completar')
+  completar(@Param('id') id: string) {
+    return this.reservaService.completar(+id);
+  }
+
   // PATCH /reserva/:id
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateReservaDto: UpdateReservaDto) {
@@ -59,5 +64,10 @@ export class ReservaController {
   cancelar(@Param('id') id: string) {
     // Usamos el método 'cancelar' que YA existe en tu servicio
     return this.reservaService.cancelar(+id);
+  }
+  
+  @Get('reportes/ocupacion')
+  getReporteOcupacion() {
+    return this.reservaService.getReporteOcupacion();
   }
 }

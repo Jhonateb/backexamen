@@ -6,12 +6,13 @@ import { ReservaController } from './reserva.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Reserva } from './entities/reserva.entity';
 import { Mesa } from '../mesa/entities/mesa.entity'; // <-- 1. IMPORTA MESA
-
+import { Cliente } from '../cliente/entities/cliente.entity';
 @Module({
   imports: [
     TypeOrmModule.forFeature([
       Reserva,
-      Mesa, // <-- 2. AÑADE MESA AQUÍ
+      Mesa,
+      Cliente,
     ]),
   ],
   controllers: [ReservaController],
